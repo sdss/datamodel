@@ -16,16 +16,16 @@ Table of all spectroscopic reductions
 Table of all spectroscopic reductions across each SDSS instrument.
 
 ### Naming Convention
-$ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].fits.gz where RELEASE = dr20 and VERS=1.0.2 in DR20.
+$ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].fits.gz where RELEASE = dr20 and VERS=1.0.2 in DR20; dr21 or ipl5, and VERS=1.1.0, in DR21 and IPL-5.
 
 ### Releases
-DR19, DR20
+DR19, DR20, IPL5, DR21
 
 ### Enviroments
 ALLSPEC
 
 ### Approximate Size
-700 MB
+2 GB
 
 ### File Type
 FITS
@@ -39,7 +39,7 @@ False
 ### Data Level
 2.3.0
 
-### HDUS List for release DR20
+### HDUS List for release DR21
   - [HDU0: PRIMARY](#hdu0-primary)
   - [HDU1: allspec](#hdu1-allspec)
 
@@ -47,6 +47,12 @@ False
 
 ## Changelog
 DR19 is the first release of the allspec table
+ - DR21
+   - from: IPL5
+   - note: No changes
+ - IPL5
+   - from: DR20
+   - note: No changes
  - DR20
    - from: DR19
    - note: No changes
@@ -74,7 +80,7 @@ Key | Value | Comment | |
 All spectra data table
 
 #### HDU Type: BINARY TABLE
-#### HDU Size:  20 GB
+#### HDU Size:  27 GB
 
 ##### Header Table Caption for HDU1
 Key | Value | Comment | |
@@ -82,11 +88,11 @@ Key | Value | Comment | |
 | XTENSION | BINTABLE | binary table extension |
 | BITPIX | 8 | array data type |
 | NAXIS | 2 | number of array dimensions |
-| NAXIS1 | 800 | length of dimension 1 |
-| NAXIS2 | 27671504 | length of dimension 2 |
+| NAXIS1 | 837 | length of dimension 1 |
+| NAXIS2 | 35571875 | length of dimension 2 |
 | PCOUNT | 0 | number of group parameters |
 | GCOUNT | 1 | number of groups |
-| TFIELDS | 38 | number of table fields |
+| TFIELDS | 39 | number of table fields |
 | TUNIT1 |  |  |
 | TUNIT2 |  |  |
 | TUNIT3 |  |  |
@@ -122,17 +128,17 @@ Key | Value | Comment | |
 | TUNIT33 |  |  |
 | TUNIT34 |  |  |
 | TUNIT35 |  |  |
-| TZERO35 | 9223372036854775808 |  |
 | TUNIT36 |  |  |
 | TUNIT37 |  |  |
 | TUNIT38 |  |  |
+| TUNIT39 |  |  |
 | NAME | allspec |  |
 
 ##### Binary Table Caption for HDU1
 Name | Type | Unit | Description |
 | --- | --- | --- | --- |
- | allspec_id | char[79] |  | Unique allspec ID |
- | multiplex_id | char[40] |  | multiplex ID |
+ | allspec_id | char[86] |  | Unique allspec ID |
+ | multiplex_id | char[44] |  | multiplex ID |
  | sdss_phase | int16 |  | SDSS Phase from 1 to 5 |
  | observatory | char[3] |  | observatory |
  | instrument | char[6] |  | instrument |
@@ -150,9 +156,9 @@ Name | Type | Unit | Description |
  | apred_vers | char[4] |  | APOGEE DRP Version |
  | drpver | char[6] |  | MaNGA (for e.g.) DRP Version |
  | version | char[7] |  | All Pipeline Version |
- | programname | char[35] |  | Spectroscopic program Name |
+ | programname | char[44] |  | Spectroscopic program Name |
  | survey | char[32] |  | Spectroscopic survey or sub-survey |
- | sas_file | char[46] |  | SAS File |
+ | sas_file | char[47] |  | SAS File |
  | cas_url | char[95] |  | CAS URL |
  | sas_url | char[153] |  | SAS URL |
  | ra | float64 | deg | Right ascension |
@@ -164,17 +170,35 @@ Name | Type | Unit | Description |
  | telescope | char[6] |  | 2.5m Telescope |
  | file_spec | char[14] |  | sdss_access file species name |
  | apstar_id | char[58] |  | APOGEE (combined) star ID |
- | visit_id | char[34] |  | APOGEE visit ID |
+ | visit_id | char[56] |  | APOGEE visit ID |
  | has_mwmstar | bool |  | Has MWM Star |
  | astra_versions | char[11] |  | list of v_astra values if sdss_id has MWM Star |
  | mangaid | char[9] |  | MaNGA ID |
  | specobjid | char[29] |  | spectroscopic object id |
+ | flag_bad_trace_tab | bool |  | BOSS spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks (field reduced with a bad trace table, which merged 2 different targets in red+blue); false for other DR20 and IPL-5 BOSS spectra, null otherwise |
 
 
 
 ---
 ## Notes
-None
+Version 1.1.0 (DR21 and IPL-5) differs from version 1.0.2 (DR20) as follows:
+
+- The column flag_bad_trace_tab was added.
+- The parts of allspec_id and multiplex_id are separated by "--" instead of a single
+  character, so the ids of 1.0.2 do not match the ids of the same spectra in 1.1.0.
+- The column has_mwmstar is a logical instead of an integer.
+
+Missing values are -999 for integers, NaN for floats, an empty string for strings, and
+false for logicals. The parquet file keeps nulls, so use it to tell a false
+flag_bad_trace_tab from a missing one.
+
+Contents of version 1.1.0:
+
+- Both releases include the SDSS-I to SDSS-IV spectra of DR17.
+- DR21 has the SDSS-V APOGEE spectra of apred 1.6. It has no new BOSS reduction: its
+  SDSS-V BOSS spectra are those of DR20 (v6_2_1).
+- IPL-5 has the SDSS-V BOSS spectra of v6_2_1 and the APOGEE spectra of apred 1.6.
+- has_mwmstar and astra_versions are provisional in IPL-5 until astra 1.0.1 is complete.
 
 ---
 ## Regrets

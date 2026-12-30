@@ -3,15 +3,17 @@ general:
   short: Table of all spectroscopic reductions
   description: Table of all spectroscopic reductions across each SDSS instrument.
   datatype: PARQUET
-  filesize: 1 GB
+  filesize: 3 GB
   releases:
   - DR20
+  - IPL5
+  - DR21
   environments:
   - ALLSPEC
   surveys:
   - SDSS
   naming_convention: $ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet where RELEASE
-    = dr20 and VERS=1.0.2 in DR20.
+    = dr20 and VERS=1.0.2 in DR20; dr21 or ipl5, and VERS=1.1.0, in DR21 and IPL-5.
   generated_by: http://github.com/sdss/allspec
   data_level: 2.3.0
   design: false
@@ -20,7 +22,18 @@ general:
 changelog:
   description: Describes changes to the datamodel product and/or file structure from
     one release to another
-  releases: {}
+  releases:
+    DR21:
+      from: IPL5
+      note: No changes
+    IPL5:
+      from: DR20
+      delta_ncolumns: 1
+      delta_nmetadata: 1
+      added_columns:
+      - flag_bad_trace_tab
+      added_metadata:
+      - column_info
 releases:
   DR20:
     template: $ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet
@@ -230,7 +243,455 @@ releases:
           unit: ''
           description: spectroscopic object id
       metadata: {}
+  DR21:
+    template: $ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet
+    example: 1.1.0/allspec-dr21-1.1.0.parquet
+    location: '{vers}/allspec-{release}-{vers}.parquet'
+    environment: ALLSPEC
+    access:
+      in_sdss_access: true
+      path_name: allspec
+      path_template: $ALLSPEC/{vers}/allspec-{release}-{vers}.{ftype}
+      path_kwargs:
+      - vers
+      - ftype
+      - release
+      access_string: allspec = $ALLSPEC/{vers}/allspec-{release}-{vers}.parquet
+    survey: SDSS
+    dataframe:
+      columns:
+        allspec_id:
+          name: allspec_id
+          dtype: String
+          unit: ''
+          description: Unique allspec ID
+        multiplex_id:
+          name: multiplex_id
+          dtype: String
+          unit: ''
+          description: multiplex ID
+        sdss_phase:
+          name: sdss_phase
+          dtype: Int64
+          unit: ''
+          description: SDSS Phase from 1 to 5
+        observatory:
+          name: observatory
+          dtype: String
+          unit: ''
+          description: observatory
+        instrument:
+          name: instrument
+          dtype: String
+          unit: ''
+          description: instrument
+        sdss_id:
+          name: sdss_id
+          dtype: Int64
+          unit: ''
+          description: sdss_id
+        catalogid:
+          name: catalogid
+          dtype: Int64
+          unit: ''
+          description: BHM catalogid
+        fiberid:
+          name: fiberid
+          dtype: Int64
+          unit: ''
+          description: SDSS/BOSS/eBOSS fiberid
+        ifudsgn:
+          name: ifudsgn
+          dtype: Int64
+          unit: ''
+          description: MaNGA IFU DESIGN ID
+        plate:
+          name: plate
+          dtype: Int64
+          unit: ''
+          description: SDSS/BOSS/eBOSS/BHM plate (before FPS era)
+        fps_field:
+          name: fps_field
+          dtype: Int64
+          unit: ''
+          description: FPS Field (post Plate era)
+        plate_or_fps_field:
+          name: plate_or_fps_field
+          dtype: Int64
+          unit: ''
+          description: Plate or FPS Field (merges pre/post Plate era)
+        mjd:
+          name: mjd
+          dtype: Int64
+          unit: ''
+          description: MJD
+        run2d:
+          name: run2d
+          dtype: String
+          unit: ''
+          description: idlspec2d version
+        run1d:
+          name: run1d
+          dtype: String
+          unit: ''
+          description: idlspec1d version
+        coadd:
+          name: coadd
+          dtype: String
+          unit: ''
+          description: either epoch, daily, or custom=allepoch
+        apred_vers:
+          name: apred_vers
+          dtype: String
+          unit: ''
+          description: APOGEE DRP Version
+        drpver:
+          name: drpver
+          dtype: String
+          unit: ''
+          description: MaNGA (for e.g.) DRP Version
+        version:
+          name: version
+          dtype: String
+          unit: ''
+          description: All Pipeline Version
+        programname:
+          name: programname
+          dtype: String
+          unit: ''
+          description: Spectroscopic program Name
+        survey:
+          name: survey
+          dtype: String
+          unit: ''
+          description: Spectroscopic survey or sub-survey
+        sas_file:
+          name: sas_file
+          dtype: String
+          unit: ''
+          description: SAS File
+        cas_url:
+          name: cas_url
+          dtype: String
+          unit: ''
+          description: CAS URL
+        sas_url:
+          name: sas_url
+          dtype: String
+          unit: ''
+          description: SAS URL
+        ra:
+          name: ra
+          dtype: Float64
+          unit: deg
+          description: Right ascension
+        dec:
+          name: dec
+          dtype: Float64
+          unit: deg
+          description: Declination
+        healpix:
+          name: healpix
+          dtype: Int64
+          unit: ''
+          description: healpix
+        healpixgrp:
+          name: healpixgrp
+          dtype: Int64
+          unit: ''
+          description: healpixgrp
+        apogee_id:
+          name: apogee_id
+          dtype: String
+          unit: ''
+          description: APOGEE ID
+        apogee_field:
+          name: apogee_field
+          dtype: String
+          unit: ''
+          description: APOGEE Field (prior to SDSS-V)
+        telescope:
+          name: telescope
+          dtype: String
+          unit: ''
+          description: 2.5m Telescope
+        file_spec:
+          name: file_spec
+          dtype: String
+          unit: ''
+          description: sdss_access file species name
+        apstar_id:
+          name: apstar_id
+          dtype: String
+          unit: ''
+          description: APOGEE (combined) star ID
+        visit_id:
+          name: visit_id
+          dtype: String
+          unit: ''
+          description: APOGEE visit ID
+        has_mwmstar:
+          name: has_mwmstar
+          dtype: Boolean
+          unit: ''
+          description: Has MWM Star
+        astra_versions:
+          name: astra_versions
+          dtype: List(String)
+          unit: ''
+          description: list of v_astra values if sdss_id has MWM Star
+        mangaid:
+          name: mangaid
+          dtype: String
+          unit: ''
+          description: MaNGA ID
+        specobjid:
+          name: specobjid
+          dtype: Decimal(precision=38, scale=0)
+          unit: ''
+          description: spectroscopic object id
+        flag_bad_trace_tab:
+          name: flag_bad_trace_tab
+          dtype: Boolean
+          unit: ''
+          description: BOSS spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks
+            (field reduced with a bad trace table, which merged 2 different targets
+            in red+blue); false for other DR20 and IPL-5 BOSS spectra, null otherwise
+      metadata:
+        column_info:
+          key: column_info
+          description: JSON text with the description and unit of every column
+  IPL5:
+    template: $ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet
+    example: 1.1.0/allspec-ipl5-1.1.0.parquet
+    location: '{vers}/allspec-{release}-{vers}.parquet'
+    environment: ALLSPEC
+    access:
+      in_sdss_access: true
+      path_name: allspec
+      path_template: $ALLSPEC/{vers}/allspec-{release}-{vers}.{ftype}
+      path_kwargs:
+      - vers
+      - release
+      - ftype
+      access_string: allspec = $ALLSPEC/{vers}/allspec-{release}-{vers}.parquet
+    survey: SDSS
+    dataframe:
+      columns:
+        allspec_id:
+          name: allspec_id
+          dtype: String
+          unit: ''
+          description: Unique allspec ID
+        multiplex_id:
+          name: multiplex_id
+          dtype: String
+          unit: ''
+          description: multiplex ID
+        sdss_phase:
+          name: sdss_phase
+          dtype: Int64
+          unit: ''
+          description: SDSS Phase from 1 to 5
+        observatory:
+          name: observatory
+          dtype: String
+          unit: ''
+          description: observatory
+        instrument:
+          name: instrument
+          dtype: String
+          unit: ''
+          description: instrument
+        sdss_id:
+          name: sdss_id
+          dtype: Int64
+          unit: ''
+          description: sdss_id
+        catalogid:
+          name: catalogid
+          dtype: Int64
+          unit: ''
+          description: BHM catalogid
+        fiberid:
+          name: fiberid
+          dtype: Int64
+          unit: ''
+          description: SDSS/BOSS/eBOSS fiberid
+        ifudsgn:
+          name: ifudsgn
+          dtype: Int64
+          unit: ''
+          description: MaNGA IFU DESIGN ID
+        plate:
+          name: plate
+          dtype: Int64
+          unit: ''
+          description: SDSS/BOSS/eBOSS/BHM plate (before FPS era)
+        fps_field:
+          name: fps_field
+          dtype: Int64
+          unit: ''
+          description: FPS Field (post Plate era)
+        plate_or_fps_field:
+          name: plate_or_fps_field
+          dtype: Int64
+          unit: ''
+          description: Plate or FPS Field (merges pre/post Plate era)
+        mjd:
+          name: mjd
+          dtype: Int64
+          unit: ''
+          description: MJD
+        run2d:
+          name: run2d
+          dtype: String
+          unit: ''
+          description: idlspec2d version
+        run1d:
+          name: run1d
+          dtype: String
+          unit: ''
+          description: idlspec1d version
+        coadd:
+          name: coadd
+          dtype: String
+          unit: ''
+          description: either epoch, daily, or custom=allepoch
+        apred_vers:
+          name: apred_vers
+          dtype: String
+          unit: ''
+          description: APOGEE DRP Version
+        drpver:
+          name: drpver
+          dtype: String
+          unit: ''
+          description: MaNGA (for e.g.) DRP Version
+        version:
+          name: version
+          dtype: String
+          unit: ''
+          description: All Pipeline Version
+        programname:
+          name: programname
+          dtype: String
+          unit: ''
+          description: Spectroscopic program Name
+        survey:
+          name: survey
+          dtype: String
+          unit: ''
+          description: Spectroscopic survey or sub-survey
+        sas_file:
+          name: sas_file
+          dtype: String
+          unit: ''
+          description: SAS File
+        cas_url:
+          name: cas_url
+          dtype: String
+          unit: ''
+          description: CAS URL
+        sas_url:
+          name: sas_url
+          dtype: String
+          unit: ''
+          description: SAS URL
+        ra:
+          name: ra
+          dtype: Float64
+          unit: deg
+          description: Right ascension
+        dec:
+          name: dec
+          dtype: Float64
+          unit: deg
+          description: Declination
+        healpix:
+          name: healpix
+          dtype: Int64
+          unit: ''
+          description: healpix
+        healpixgrp:
+          name: healpixgrp
+          dtype: Int64
+          unit: ''
+          description: healpixgrp
+        apogee_id:
+          name: apogee_id
+          dtype: String
+          unit: ''
+          description: APOGEE ID
+        apogee_field:
+          name: apogee_field
+          dtype: String
+          unit: ''
+          description: APOGEE Field (prior to SDSS-V)
+        telescope:
+          name: telescope
+          dtype: String
+          unit: ''
+          description: 2.5m Telescope
+        file_spec:
+          name: file_spec
+          dtype: String
+          unit: ''
+          description: sdss_access file species name
+        apstar_id:
+          name: apstar_id
+          dtype: String
+          unit: ''
+          description: APOGEE (combined) star ID
+        visit_id:
+          name: visit_id
+          dtype: String
+          unit: ''
+          description: APOGEE visit ID
+        has_mwmstar:
+          name: has_mwmstar
+          dtype: Boolean
+          unit: ''
+          description: Has MWM Star
+        astra_versions:
+          name: astra_versions
+          dtype: List(String)
+          unit: ''
+          description: list of v_astra values if sdss_id has MWM Star
+        mangaid:
+          name: mangaid
+          dtype: String
+          unit: ''
+          description: MaNGA ID
+        specobjid:
+          name: specobjid
+          dtype: Decimal(precision=38, scale=0)
+          unit: ''
+          description: spectroscopic object id
+        flag_bad_trace_tab:
+          name: flag_bad_trace_tab
+          dtype: Boolean
+          unit: ''
+          description: BOSS spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks
+            (field reduced with a bad trace table, which merged 2 different targets
+            in red+blue); false for other DR20 and IPL-5 BOSS spectra, null otherwise
+      metadata:
+        column_info:
+          key: column_info
+          description: JSON text with the description and unit of every column
 notes: |-
-  None
+  Version 1.1.0 (DR21 and IPL-5) differs from version 1.0.2 (DR20) as follows:
+
+  - The column flag_bad_trace_tab was added.
+  - The parts of allspec_id and multiplex_id are separated by "--" instead of a single
+    character, so the ids of 1.0.2 do not match the ids of the same spectra in 1.1.0.
+
+  Contents of version 1.1.0:
+
+  - Both releases include the SDSS-I to SDSS-IV spectra of DR17.
+  - DR21 has the SDSS-V APOGEE spectra of apred 1.6. It has no new BOSS reduction: its
+    SDSS-V BOSS spectra are those of DR20 (v6_2_1).
+  - IPL-5 has the SDSS-V BOSS spectra of v6_2_1 and the APOGEE spectra of apred 1.6.
+  - has_mwmstar and astra_versions are provisional in IPL-5 until astra 1.0.1 is complete.
 regrets: |-
   I  have no regrets!

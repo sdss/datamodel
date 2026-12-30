@@ -23,16 +23,28 @@
       }
     ],
     "datatype": "PARQUET",
-    "filesize": "1 GB",
+    "filesize": "3 GB",
     "releases": [
       {
         "name": "DR20",
         "description": "SDSS public data release 20",
         "public": true,
         "release_date": "2026-07-30"
+      },
+      {
+        "name": "IPL5",
+        "description": "SDSS internal product launch 5",
+        "public": false,
+        "release_date": "2027-01-01"
+      },
+      {
+        "name": "DR21",
+        "description": "SDSS public data release 21",
+        "public": true,
+        "release_date": "unreleased"
       }
     ],
-    "naming_convention": "$ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet where RELEASE = dr20 and VERS=1.0.2 in DR20.",
+    "naming_convention": "$ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet where RELEASE = dr20 and VERS=1.0.2 in DR20; dr21 or ipl5, and VERS=1.1.0, in DR21 and IPL-5.",
     "generated_by": "http://github.com/sdss/allspec",
     "design": false,
     "vac": false,
@@ -41,7 +53,74 @@
   },
   "changelog": {
     "description": "Describes changes to the datamodel product and/or file structure from one release to another",
-    "releases": {}
+    "releases": {
+      "DR21": {
+        "from": "IPL5",
+        "note": "No changes",
+        "delta_nhdus": null,
+        "added_hdus": null,
+        "removed_hdus": null,
+        "primary_delta_nkeys": null,
+        "added_primary_header_kwargs": null,
+        "removed_primary_header_kwargs": null,
+        "delta_nkeys": null,
+        "addead_header_keys": null,
+        "removed_header_keys": null,
+        "delta_ntables": null,
+        "addead_tables": null,
+        "removed_tables": null,
+        "tables": null,
+        "new_libver": null,
+        "delta_nattrs": null,
+        "addead_attrs": null,
+        "removed_attrs": null,
+        "delta_nmembers": null,
+        "addead_members": null,
+        "removed_members": null,
+        "members": null,
+        "delta_ncolumns": 0,
+        "added_columns": [],
+        "removed_columns": [],
+        "delta_nmetadata": 0,
+        "added_metadata": [],
+        "removed_metadata": []
+      },
+      "IPL5": {
+        "from": "DR20",
+        "note": null,
+        "delta_nhdus": null,
+        "added_hdus": null,
+        "removed_hdus": null,
+        "primary_delta_nkeys": null,
+        "added_primary_header_kwargs": null,
+        "removed_primary_header_kwargs": null,
+        "delta_nkeys": null,
+        "addead_header_keys": null,
+        "removed_header_keys": null,
+        "delta_ntables": null,
+        "addead_tables": null,
+        "removed_tables": null,
+        "tables": null,
+        "new_libver": null,
+        "delta_nattrs": null,
+        "addead_attrs": null,
+        "removed_attrs": null,
+        "delta_nmembers": null,
+        "addead_members": null,
+        "removed_members": null,
+        "members": null,
+        "delta_ncolumns": 1,
+        "added_columns": [
+          "flag_bad_trace_tab"
+        ],
+        "removed_columns": [],
+        "delta_nmetadata": 1,
+        "added_metadata": [
+          "column_info"
+        ],
+        "removed_metadata": []
+      }
+    }
   },
   "releases": {
     "DR20": {
@@ -59,7 +138,7 @@
           "vers",
           "release"
         ],
-        "access_string": "allspec_parquet = $ALLSPEC/{vers}/allspec-{release}-{vers}.parquet"
+        "access_string": "allspec = $ALLSPEC/{vers}/allspec-{release}-{vers}.parquet"
       },
       "hdus": null,
       "par": null,
@@ -335,8 +414,618 @@
         },
         "metadata": {}
       }
+    },
+    "DR21": {
+      "template": "$ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet",
+      "example": "1.1.0/allspec-dr21-1.1.0.parquet",
+      "location": "{vers}/allspec-{release}-{vers}.parquet",
+      "environment": "ALLSPEC",
+      "survey": "SDSS",
+      "access": {
+        "in_sdss_access": true,
+        "path_name": "allspec",
+        "path_template": "$ALLSPEC/{vers}/allspec-{release}-{vers}.{ftype}",
+        "path_kwargs": [
+          "vers",
+          "ftype",
+          "release"
+        ],
+        "access_string": "allspec = $ALLSPEC/{vers}/allspec-{release}-{vers}.parquet"
+      },
+      "hdus": null,
+      "par": null,
+      "hdfs": null,
+      "dataframe": {
+        "columns": {
+          "allspec_id": {
+            "name": "allspec_id",
+            "description": "Unique allspec ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "multiplex_id": {
+            "name": "multiplex_id",
+            "description": "multiplex ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sdss_phase": {
+            "name": "sdss_phase",
+            "description": "SDSS Phase from 1 to 5",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "observatory": {
+            "name": "observatory",
+            "description": "observatory",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "instrument": {
+            "name": "instrument",
+            "description": "instrument",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sdss_id": {
+            "name": "sdss_id",
+            "description": "sdss_id",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "catalogid": {
+            "name": "catalogid",
+            "description": "BHM catalogid",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "fiberid": {
+            "name": "fiberid",
+            "description": "SDSS/BOSS/eBOSS fiberid",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "ifudsgn": {
+            "name": "ifudsgn",
+            "description": "MaNGA IFU DESIGN ID",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "plate": {
+            "name": "plate",
+            "description": "SDSS/BOSS/eBOSS/BHM plate (before FPS era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "fps_field": {
+            "name": "fps_field",
+            "description": "FPS Field (post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "plate_or_fps_field": {
+            "name": "plate_or_fps_field",
+            "description": "Plate or FPS Field (merges pre/post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "mjd": {
+            "name": "mjd",
+            "description": "MJD",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "run2d": {
+            "name": "run2d",
+            "description": "idlspec2d version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "run1d": {
+            "name": "run1d",
+            "description": "idlspec1d version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "coadd": {
+            "name": "coadd",
+            "description": "either epoch, daily, or custom=allepoch",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apred_vers": {
+            "name": "apred_vers",
+            "description": "APOGEE DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "drpver": {
+            "name": "drpver",
+            "description": "MaNGA (for e.g.) DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "version": {
+            "name": "version",
+            "description": "All Pipeline Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "programname": {
+            "name": "programname",
+            "description": "Spectroscopic program Name",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "survey": {
+            "name": "survey",
+            "description": "Spectroscopic survey or sub-survey",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sas_file": {
+            "name": "sas_file",
+            "description": "SAS File",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "cas_url": {
+            "name": "cas_url",
+            "description": "CAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sas_url": {
+            "name": "sas_url",
+            "description": "SAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "ra": {
+            "name": "ra",
+            "description": "Right ascension",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "dec": {
+            "name": "dec",
+            "description": "Declination",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "healpix": {
+            "name": "healpix",
+            "description": "healpix",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "healpixgrp": {
+            "name": "healpixgrp",
+            "description": "healpixgrp",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "apogee_id": {
+            "name": "apogee_id",
+            "description": "APOGEE ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apogee_field": {
+            "name": "apogee_field",
+            "description": "APOGEE Field (prior to SDSS-V)",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "telescope": {
+            "name": "telescope",
+            "description": "2.5m Telescope",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "file_spec": {
+            "name": "file_spec",
+            "description": "sdss_access file species name",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apstar_id": {
+            "name": "apstar_id",
+            "description": "APOGEE (combined) star ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "visit_id": {
+            "name": "visit_id",
+            "description": "APOGEE visit ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "has_mwmstar": {
+            "name": "has_mwmstar",
+            "description": "Has MWM Star",
+            "unit": "",
+            "dtype": "Boolean",
+            "value": null
+          },
+          "astra_versions": {
+            "name": "astra_versions",
+            "description": "list of v_astra values if sdss_id has MWM Star",
+            "unit": "",
+            "dtype": "List(String)",
+            "value": null
+          },
+          "mangaid": {
+            "name": "mangaid",
+            "description": "MaNGA ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "specobjid": {
+            "name": "specobjid",
+            "description": "spectroscopic object id",
+            "unit": "",
+            "dtype": "Decimal(precision=38, scale=0)",
+            "value": null
+          },
+          "flag_bad_trace_tab": {
+            "name": "flag_bad_trace_tab",
+            "description": "BOSS spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks (field reduced with a bad trace table, which merged 2 different targets in red+blue); false for other DR20 and IPL-5 BOSS spectra, null otherwise",
+            "unit": "",
+            "dtype": "Boolean",
+            "value": null
+          }
+        },
+        "metadata": {
+          "column_info": {
+            "key": "column_info",
+            "description": "JSON text with the description and unit of every column",
+            "value": null
+          }
+        }
+      }
+    },
+    "IPL5": {
+      "template": "$ALLSPEC/[VERS]/allspec-[RELEASE]-[VERS].parquet",
+      "example": "1.1.0/allspec-ipl5-1.1.0.parquet",
+      "location": "{vers}/allspec-{release}-{vers}.parquet",
+      "environment": "ALLSPEC",
+      "survey": "SDSS",
+      "access": {
+        "in_sdss_access": true,
+        "path_name": "allspec",
+        "path_template": "$ALLSPEC/{vers}/allspec-{release}-{vers}.{ftype}",
+        "path_kwargs": [
+          "vers",
+          "release",
+          "ftype"
+        ],
+        "access_string": "allspec = $ALLSPEC/{vers}/allspec-{release}-{vers}.parquet"
+      },
+      "hdus": null,
+      "par": null,
+      "hdfs": null,
+      "dataframe": {
+        "columns": {
+          "allspec_id": {
+            "name": "allspec_id",
+            "description": "Unique allspec ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "multiplex_id": {
+            "name": "multiplex_id",
+            "description": "multiplex ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sdss_phase": {
+            "name": "sdss_phase",
+            "description": "SDSS Phase from 1 to 5",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "observatory": {
+            "name": "observatory",
+            "description": "observatory",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "instrument": {
+            "name": "instrument",
+            "description": "instrument",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sdss_id": {
+            "name": "sdss_id",
+            "description": "sdss_id",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "catalogid": {
+            "name": "catalogid",
+            "description": "BHM catalogid",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "fiberid": {
+            "name": "fiberid",
+            "description": "SDSS/BOSS/eBOSS fiberid",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "ifudsgn": {
+            "name": "ifudsgn",
+            "description": "MaNGA IFU DESIGN ID",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "plate": {
+            "name": "plate",
+            "description": "SDSS/BOSS/eBOSS/BHM plate (before FPS era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "fps_field": {
+            "name": "fps_field",
+            "description": "FPS Field (post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "plate_or_fps_field": {
+            "name": "plate_or_fps_field",
+            "description": "Plate or FPS Field (merges pre/post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "mjd": {
+            "name": "mjd",
+            "description": "MJD",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "run2d": {
+            "name": "run2d",
+            "description": "idlspec2d version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "run1d": {
+            "name": "run1d",
+            "description": "idlspec1d version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "coadd": {
+            "name": "coadd",
+            "description": "either epoch, daily, or custom=allepoch",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apred_vers": {
+            "name": "apred_vers",
+            "description": "APOGEE DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "drpver": {
+            "name": "drpver",
+            "description": "MaNGA (for e.g.) DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "version": {
+            "name": "version",
+            "description": "All Pipeline Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "programname": {
+            "name": "programname",
+            "description": "Spectroscopic program Name",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "survey": {
+            "name": "survey",
+            "description": "Spectroscopic survey or sub-survey",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sas_file": {
+            "name": "sas_file",
+            "description": "SAS File",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "cas_url": {
+            "name": "cas_url",
+            "description": "CAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sas_url": {
+            "name": "sas_url",
+            "description": "SAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "ra": {
+            "name": "ra",
+            "description": "Right ascension",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "dec": {
+            "name": "dec",
+            "description": "Declination",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "healpix": {
+            "name": "healpix",
+            "description": "healpix",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "healpixgrp": {
+            "name": "healpixgrp",
+            "description": "healpixgrp",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "apogee_id": {
+            "name": "apogee_id",
+            "description": "APOGEE ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apogee_field": {
+            "name": "apogee_field",
+            "description": "APOGEE Field (prior to SDSS-V)",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "telescope": {
+            "name": "telescope",
+            "description": "2.5m Telescope",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "file_spec": {
+            "name": "file_spec",
+            "description": "sdss_access file species name",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apstar_id": {
+            "name": "apstar_id",
+            "description": "APOGEE (combined) star ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "visit_id": {
+            "name": "visit_id",
+            "description": "APOGEE visit ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "has_mwmstar": {
+            "name": "has_mwmstar",
+            "description": "Has MWM Star",
+            "unit": "",
+            "dtype": "Boolean",
+            "value": null
+          },
+          "astra_versions": {
+            "name": "astra_versions",
+            "description": "list of v_astra values if sdss_id has MWM Star",
+            "unit": "",
+            "dtype": "List(String)",
+            "value": null
+          },
+          "mangaid": {
+            "name": "mangaid",
+            "description": "MaNGA ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "specobjid": {
+            "name": "specobjid",
+            "description": "spectroscopic object id",
+            "unit": "",
+            "dtype": "Decimal(precision=38, scale=0)",
+            "value": null
+          },
+          "flag_bad_trace_tab": {
+            "name": "flag_bad_trace_tab",
+            "description": "BOSS spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks (field reduced with a bad trace table, which merged 2 different targets in red+blue); false for other DR20 and IPL-5 BOSS spectra, null otherwise",
+            "unit": "",
+            "dtype": "Boolean",
+            "value": null
+          }
+        },
+        "metadata": {
+          "column_info": {
+            "key": "column_info",
+            "description": "JSON text with the description and unit of every column",
+            "value": null
+          }
+        }
+      }
     }
   },
-  "notes": "None",
+  "notes": "Version 1.1.0 (DR21 and IPL-5) differs from version 1.0.2 (DR20) as follows:\n\n- The column flag_bad_trace_tab was added.\n- The parts of allspec_id and multiplex_id are separated by \"--\" instead of a single\n  character, so the ids of 1.0.2 do not match the ids of the same spectra in 1.1.0.\n\nContents of version 1.1.0:\n\n- Both releases include the SDSS-I to SDSS-IV spectra of DR17.\n- DR21 has the SDSS-V APOGEE spectra of apred 1.6. It has no new BOSS reduction: its\n  SDSS-V BOSS spectra are those of DR20 (v6_2_1).\n- IPL-5 has the SDSS-V BOSS spectra of v6_2_1 and the APOGEE spectra of apred 1.6.\n- has_mwmstar and astra_versions are provisional in IPL-5 until astra 1.0.1 is complete.",
   "regrets": "I  have no regrets!"
 }
