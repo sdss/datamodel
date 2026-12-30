@@ -138,7 +138,7 @@ Key | Value | Comment | |
 Name | Type | Unit | Description |
 | --- | --- | --- | --- |
  | allspec_id | char[86] |  | Unique allspec ID |
- | multiplex_id | char[44] |  | multiplex ID |
+ | multiplex_id | char[46] |  | multiplex ID |
  | sdss_phase | int16 |  | SDSS Phase from 1 to 5 |
  | observatory | char[3] |  | observatory |
  | instrument | char[6] |  | instrument |
