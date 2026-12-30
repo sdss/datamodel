@@ -16,16 +16,16 @@ Table of all spectroscopic plates or FPS fields
 Table of all spectroscopic plates or FPS fields across each SDSS instrument.
 
 ### Naming Convention
-$ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].fits where RELEASE = dr20 and VERS=1.0.2 in DR20.
+$ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].fits where RELEASE = dr20 and VERS=1.0.2 in DR20; dr21 or ipl5, and VERS=1.1.0, in DR21 and IPL-5.
 
 ### Releases
-DR19, DR20
+DR19, DR20, IPL5, DR21
 
 ### Enviroments
 ALLSPEC
 
 ### Approximate Size
-6 MB
+37 MB
 
 ### File Type
 FITS
@@ -39,7 +39,7 @@ False
 ### Data Level
 2.3.0
 
-### HDUS List for release DR20
+### HDUS List for release DR21
   - [HDU0: PRIMARY](#hdu0-primary)
   - [HDU1: multiplex](#hdu1-multiplex)
 
@@ -47,6 +47,12 @@ False
 
 ## Changelog
 DR19 is the first release of the multiplex table
+ - DR21
+   - from: IPL5
+   - note: No changes
+ - IPL5
+   - from: DR20
+   - note: No changes
  - DR20
    - from: DR19
    - note: No changes
@@ -74,7 +80,7 @@ Key | Value | Comment | |
 Multiplex (plate and FPS field) data table
 
 #### HDU Type: BINARY TABLE
-#### HDU Size:  21 MB
+#### HDU Size:  36 MB
 
 ##### Header Table Caption for HDU1
 Key | Value | Comment | |
@@ -82,11 +88,11 @@ Key | Value | Comment | |
 | XTENSION | BINTABLE | binary table extension |
 | BITPIX | 8 | array data type |
 | NAXIS | 2 | number of array dimensions |
-| NAXIS1 | 414 | length of dimension 1 |
-| NAXIS2 | 54297 | length of dimension 2 |
+| NAXIS1 | 436 | length of dimension 1 |
+| NAXIS2 | 88335 | length of dimension 2 |
 | PCOUNT | 0 | number of group parameters |
 | GCOUNT | 1 | number of groups |
-| TFIELDS | 25 | number of table fields |
+| TFIELDS | 26 | number of table fields |
 | TUNIT1 |  |  |
 | TUNIT2 |  |  |
 | TUNIT3 |  |  |
@@ -112,12 +118,13 @@ Key | Value | Comment | |
 | TUNIT23 |  |  |
 | TUNIT24 |  |  |
 | TUNIT25 |  |  |
+| TUNIT26 |  |  |
 | NAME | multiplex |  |
 
 ##### Binary Table Caption for HDU1
 Name | Type | Unit | Description |
 | --- | --- | --- | --- |
- | multiplex_id | char[40] |  | Unique multiplex ID |
+ | multiplex_id | char[46] |  | Unique multiplex ID |
  | design_id | int32 |  | design_id |
  | sdss_phase | int16 |  | SDSS Phase from 1 to 5 |
  | observatory | char[3] |  | observatory |
@@ -138,16 +145,24 @@ Name | Type | Unit | Description |
  | healpix | int32 |  | healpix |
  | healpixgrp | int16 |  | healpixgrp |
  | quality | char[8] |  | Quality flag for spectroscopic reduction |
- | programname | char[35] |  | Spectroscopic program Name |
+ | programname | char[44] |  | Spectroscopic program Name |
  | survey | char[14] |  | Spectroscopic survey or sub-survey |
  | cas_url | char[118] |  | CAS URL |
- | sas_url | char[103] |  | SAS URL |
+ | sas_url | char[109] |  | SAS URL |
+ | flag_bad_trace_tab | bool |  | BOSS field with a spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks (bad trace table, which merged 2 different targets in red+blue); false for other DR20 and IPL-5 BOSS fields, null otherwise |
 
 
 
 ---
 ## Notes
-None
+Version 1.1.0 (DR21 and IPL-5) differs from version 1.0.2 (DR20) as follows:
+
+- The column flag_bad_trace_tab was added.
+- The parts of multiplex_id are separated by "--" instead of a single character, so a
+  multiplex_id of 1.0.2 does not match the multiplex_id of the same field in 1.1.0.
+- The links are null for BOSS fields whose reduction has no spField file on the SAS.
+
+DR21 has no new BOSS reduction. Its BOSS fields are those of DR20 (v6_2_1).
 
 ---
 ## Regrets

@@ -3,15 +3,17 @@ general:
   short: Table of all spectroscopic plates or FPS fields
   description: Table of all spectroscopic plates or FPS fields across each SDSS instrument.
   datatype: PARQUET
-  filesize: 2 MB
+  filesize: 5 MB
   releases:
   - DR20
+  - IPL5
+  - DR21
   environments:
   - ALLSPEC
   surveys:
   - SDSS
   naming_convention: $ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet where RELEASE
-    = dr20 and VERS=1.0.2 in DR20.
+    = dr20 and VERS=1.0.2 in DR20; dr21 or ipl5, and VERS=1.1.0, in DR21 and IPL-5.
   generated_by: http://github.com/sdss/allspec this product.
   data_level: 2.3.0
   design: false
@@ -20,7 +22,18 @@ general:
 changelog:
   description: Describes changes to the datamodel product and/or file structure from
     one release to another
-  releases: {}
+  releases:
+    DR21:
+      from: IPL5
+      note: No changes
+    IPL5:
+      from: DR20
+      delta_ncolumns: 1
+      delta_nmetadata: 1
+      added_columns:
+      - flag_bad_trace_tab
+      added_metadata:
+      - column_info
 releases:
   DR20:
     template: $ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet
@@ -165,7 +178,320 @@ releases:
           unit: ''
           description: SAS URL
       metadata: {}
+  DR21:
+    template: $ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet
+    example: 1.1.0/multiplex-dr21-1.1.0.parquet
+    location: '{vers}/multiplex-{release}-{vers}.parquet'
+    environment: ALLSPEC
+    access:
+      in_sdss_access: true
+      path_name: multiplex
+      path_template: $ALLSPEC/{vers}/multiplex-{release}-{vers}.{ftype}
+      path_kwargs:
+      - vers
+      - ftype
+      - release
+      access_string: multiplex = $ALLSPEC/{vers}/multiplex-{release}-{vers}.parquet
+    survey: SDSS
+    dataframe:
+      columns:
+        multiplex_id:
+          name: multiplex_id
+          dtype: String
+          unit: ''
+          description: Unique multiplex ID
+        design_id:
+          name: design_id
+          dtype: Int64
+          unit: ''
+          description: design_id
+        sdss_phase:
+          name: sdss_phase
+          dtype: Int64
+          unit: ''
+          description: SDSS Phase from 1 to 5
+        observatory:
+          name: observatory
+          dtype: String
+          unit: ''
+          description: observatory
+        telescope:
+          name: telescope
+          dtype: String
+          unit: ''
+          description: telescope
+        instrument:
+          name: instrument
+          dtype: String
+          unit: ''
+          description: instrument
+        plate:
+          name: plate
+          dtype: Int64
+          unit: ''
+          description: SDSS/BOSS/eBOSS/BHM plate (before FPS era)
+        fps_field:
+          name: fps_field
+          dtype: Int64
+          unit: ''
+          description: Plate or FPS Field (merges pre/post Plate era)
+        plate_or_fps_field:
+          name: plate_or_fps_field
+          dtype: Int64
+          unit: ''
+          description: Plate or FPS Field (merges pre/post Plate era)
+        mjd:
+          name: mjd
+          dtype: Int64
+          unit: ''
+          description: MJD
+        run2d:
+          name: run2d
+          dtype: String
+          unit: ''
+          description: idlspec2d version
+        coadd:
+          name: coadd
+          dtype: String
+          unit: ''
+          description: either epoch, daily
+        apred_vers:
+          name: apred_vers
+          dtype: String
+          unit: ''
+          description: APOGEE DRP Version
+        drpver:
+          name: drpver
+          dtype: String
+          unit: ''
+          description: MaNGA (for e.g.) DRP Version
+        version:
+          name: version
+          dtype: String
+          unit: ''
+          description: All Pipeline Version
+        racen:
+          name: racen
+          dtype: Float64
+          unit: deg
+          description: Multiplex center's right ascension
+        deccen:
+          name: deccen
+          dtype: Float64
+          unit: deg
+          description: Multiplex center's declination
+        position_angle:
+          name: position_angle
+          dtype: Float64
+          unit: ''
+          description: Multiplex position angle
+        healpix:
+          name: healpix
+          dtype: Int64
+          unit: ''
+          description: healpix
+        healpixgrp:
+          name: healpixgrp
+          dtype: Int64
+          unit: ''
+          description: healpixgrp
+        quality:
+          name: quality
+          dtype: String
+          unit: ''
+          description: Quality flag for spectroscopic reduction
+        programname:
+          name: programname
+          dtype: String
+          unit: ''
+          description: Spectroscopic program Name
+        survey:
+          name: survey
+          dtype: String
+          unit: ''
+          description: Spectroscopic survey or sub-survey
+        cas_url:
+          name: cas_url
+          dtype: String
+          unit: ''
+          description: CAS URL
+        sas_url:
+          name: sas_url
+          dtype: String
+          unit: ''
+          description: SAS URL
+        flag_bad_trace_tab:
+          name: flag_bad_trace_tab
+          dtype: Boolean
+          unit: ''
+          description: BOSS field with a spectrum flagged in BadTraceTAB of the v6_2_1
+            spAll masks (bad trace table, which merged 2 different targets in red+blue);
+            false for other DR20 and IPL-5 BOSS fields, null otherwise
+      metadata:
+        column_info:
+          key: column_info
+          description: JSON text with the description and unit of every column
+  IPL5:
+    template: $ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet
+    example: 1.1.0/multiplex-ipl5-1.1.0.parquet
+    location: '{vers}/multiplex-{release}-{vers}.parquet'
+    environment: ALLSPEC
+    access:
+      in_sdss_access: true
+      path_name: multiplex
+      path_template: $ALLSPEC/{vers}/multiplex-{release}-{vers}.{ftype}
+      path_kwargs:
+      - release
+      - vers
+      - ftype
+      access_string: multiplex = $ALLSPEC/{vers}/multiplex-{release}-{vers}.parquet
+    survey: SDSS
+    dataframe:
+      columns:
+        multiplex_id:
+          name: multiplex_id
+          dtype: String
+          unit: ''
+          description: Unique multiplex ID
+        design_id:
+          name: design_id
+          dtype: Int64
+          unit: ''
+          description: design_id
+        sdss_phase:
+          name: sdss_phase
+          dtype: Int64
+          unit: ''
+          description: SDSS Phase from 1 to 5
+        observatory:
+          name: observatory
+          dtype: String
+          unit: ''
+          description: observatory
+        telescope:
+          name: telescope
+          dtype: String
+          unit: ''
+          description: telescope
+        instrument:
+          name: instrument
+          dtype: String
+          unit: ''
+          description: instrument
+        plate:
+          name: plate
+          dtype: Int64
+          unit: ''
+          description: SDSS/BOSS/eBOSS/BHM plate (before FPS era)
+        fps_field:
+          name: fps_field
+          dtype: Int64
+          unit: ''
+          description: Plate or FPS Field (merges pre/post Plate era)
+        plate_or_fps_field:
+          name: plate_or_fps_field
+          dtype: Int64
+          unit: ''
+          description: Plate or FPS Field (merges pre/post Plate era)
+        mjd:
+          name: mjd
+          dtype: Int64
+          unit: ''
+          description: MJD
+        run2d:
+          name: run2d
+          dtype: String
+          unit: ''
+          description: idlspec2d version
+        coadd:
+          name: coadd
+          dtype: String
+          unit: ''
+          description: either epoch, daily
+        apred_vers:
+          name: apred_vers
+          dtype: String
+          unit: ''
+          description: APOGEE DRP Version
+        drpver:
+          name: drpver
+          dtype: String
+          unit: ''
+          description: MaNGA (for e.g.) DRP Version
+        version:
+          name: version
+          dtype: String
+          unit: ''
+          description: All Pipeline Version
+        racen:
+          name: racen
+          dtype: Float64
+          unit: deg
+          description: Multiplex center's right ascension
+        deccen:
+          name: deccen
+          dtype: Float64
+          unit: deg
+          description: Multiplex center's declination
+        position_angle:
+          name: position_angle
+          dtype: Float64
+          unit: ''
+          description: Multiplex position angle
+        healpix:
+          name: healpix
+          dtype: Int64
+          unit: ''
+          description: healpix
+        healpixgrp:
+          name: healpixgrp
+          dtype: Int64
+          unit: ''
+          description: healpixgrp
+        quality:
+          name: quality
+          dtype: String
+          unit: ''
+          description: Quality flag for spectroscopic reduction
+        programname:
+          name: programname
+          dtype: String
+          unit: ''
+          description: Spectroscopic program Name
+        survey:
+          name: survey
+          dtype: String
+          unit: ''
+          description: Spectroscopic survey or sub-survey
+        cas_url:
+          name: cas_url
+          dtype: String
+          unit: ''
+          description: CAS URL
+        sas_url:
+          name: sas_url
+          dtype: String
+          unit: ''
+          description: SAS URL
+        flag_bad_trace_tab:
+          name: flag_bad_trace_tab
+          dtype: Boolean
+          unit: ''
+          description: BOSS field with a spectrum flagged in BadTraceTAB of the v6_2_1
+            spAll masks (bad trace table, which merged 2 different targets in red+blue);
+            false for other DR20 and IPL-5 BOSS fields, null otherwise
+      metadata:
+        column_info:
+          key: column_info
+          description: JSON text with the description and unit of every column
 notes: |-
-  None
+  Version 1.1.0 (DR21 and IPL-5) differs from version 1.0.2 (DR20) as follows:
+
+  - The column flag_bad_trace_tab was added.
+  - The parts of multiplex_id are separated by "--" instead of a single character, so a
+    multiplex_id of 1.0.2 does not match the multiplex_id of the same field in 1.1.0.
+  - The links are null for BOSS fields whose reduction has no spField file on the SAS.
+
+  DR21 has no new BOSS reduction. Its BOSS fields are those of DR20 (v6_2_1).
 regrets: |-
   I  have no regrets!

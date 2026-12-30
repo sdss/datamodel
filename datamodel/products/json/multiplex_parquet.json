@@ -23,16 +23,28 @@
       }
     ],
     "datatype": "PARQUET",
-    "filesize": "2 MB",
+    "filesize": "5 MB",
     "releases": [
       {
         "name": "DR20",
         "description": "SDSS public data release 20",
         "public": true,
         "release_date": "2026-07-30"
+      },
+      {
+        "name": "IPL5",
+        "description": "SDSS internal product launch 5",
+        "public": false,
+        "release_date": "2027-01-01"
+      },
+      {
+        "name": "DR21",
+        "description": "SDSS public data release 21",
+        "public": true,
+        "release_date": "unreleased"
       }
     ],
-    "naming_convention": "$ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet where RELEASE = dr20 and VERS=1.0.2 in DR20.",
+    "naming_convention": "$ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet where RELEASE = dr20 and VERS=1.0.2 in DR20; dr21 or ipl5, and VERS=1.1.0, in DR21 and IPL-5.",
     "generated_by": "http://github.com/sdss/allspec this product.",
     "design": false,
     "vac": false,
@@ -41,7 +53,74 @@
   },
   "changelog": {
     "description": "Describes changes to the datamodel product and/or file structure from one release to another",
-    "releases": {}
+    "releases": {
+      "DR21": {
+        "from": "IPL5",
+        "note": "No changes",
+        "delta_nhdus": null,
+        "added_hdus": null,
+        "removed_hdus": null,
+        "primary_delta_nkeys": null,
+        "added_primary_header_kwargs": null,
+        "removed_primary_header_kwargs": null,
+        "delta_nkeys": null,
+        "addead_header_keys": null,
+        "removed_header_keys": null,
+        "delta_ntables": null,
+        "addead_tables": null,
+        "removed_tables": null,
+        "tables": null,
+        "new_libver": null,
+        "delta_nattrs": null,
+        "addead_attrs": null,
+        "removed_attrs": null,
+        "delta_nmembers": null,
+        "addead_members": null,
+        "removed_members": null,
+        "members": null,
+        "delta_ncolumns": 0,
+        "added_columns": [],
+        "removed_columns": [],
+        "delta_nmetadata": 0,
+        "added_metadata": [],
+        "removed_metadata": []
+      },
+      "IPL5": {
+        "from": "DR20",
+        "note": null,
+        "delta_nhdus": null,
+        "added_hdus": null,
+        "removed_hdus": null,
+        "primary_delta_nkeys": null,
+        "added_primary_header_kwargs": null,
+        "removed_primary_header_kwargs": null,
+        "delta_nkeys": null,
+        "addead_header_keys": null,
+        "removed_header_keys": null,
+        "delta_ntables": null,
+        "addead_tables": null,
+        "removed_tables": null,
+        "tables": null,
+        "new_libver": null,
+        "delta_nattrs": null,
+        "addead_attrs": null,
+        "removed_attrs": null,
+        "delta_nmembers": null,
+        "addead_members": null,
+        "removed_members": null,
+        "members": null,
+        "delta_ncolumns": 1,
+        "added_columns": [
+          "flag_bad_trace_tab"
+        ],
+        "removed_columns": [],
+        "delta_nmetadata": 1,
+        "added_metadata": [
+          "column_info"
+        ],
+        "removed_metadata": []
+      }
+    }
   },
   "releases": {
     "DR20": {
@@ -244,8 +323,436 @@
         },
         "metadata": {}
       }
+    },
+    "DR21": {
+      "template": "$ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet",
+      "example": "1.1.0/multiplex-dr21-1.1.0.parquet",
+      "location": "{vers}/multiplex-{release}-{vers}.parquet",
+      "environment": "ALLSPEC",
+      "survey": "SDSS",
+      "access": {
+        "in_sdss_access": true,
+        "path_name": "multiplex",
+        "path_template": "$ALLSPEC/{vers}/multiplex-{release}-{vers}.{ftype}",
+        "path_kwargs": [
+          "vers",
+          "ftype",
+          "release"
+        ],
+        "access_string": "multiplex = $ALLSPEC/{vers}/multiplex-{release}-{vers}.parquet"
+      },
+      "hdus": null,
+      "par": null,
+      "hdfs": null,
+      "dataframe": {
+        "columns": {
+          "multiplex_id": {
+            "name": "multiplex_id",
+            "description": "Unique multiplex ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "design_id": {
+            "name": "design_id",
+            "description": "design_id",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "sdss_phase": {
+            "name": "sdss_phase",
+            "description": "SDSS Phase from 1 to 5",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "observatory": {
+            "name": "observatory",
+            "description": "observatory",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "telescope": {
+            "name": "telescope",
+            "description": "telescope",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "instrument": {
+            "name": "instrument",
+            "description": "instrument",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "plate": {
+            "name": "plate",
+            "description": "SDSS/BOSS/eBOSS/BHM plate (before FPS era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "fps_field": {
+            "name": "fps_field",
+            "description": "Plate or FPS Field (merges pre/post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "plate_or_fps_field": {
+            "name": "plate_or_fps_field",
+            "description": "Plate or FPS Field (merges pre/post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "mjd": {
+            "name": "mjd",
+            "description": "MJD",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "run2d": {
+            "name": "run2d",
+            "description": "idlspec2d version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "coadd": {
+            "name": "coadd",
+            "description": "either epoch, daily",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apred_vers": {
+            "name": "apred_vers",
+            "description": "APOGEE DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "drpver": {
+            "name": "drpver",
+            "description": "MaNGA (for e.g.) DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "version": {
+            "name": "version",
+            "description": "All Pipeline Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "racen": {
+            "name": "racen",
+            "description": "Multiplex center's right ascension",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "deccen": {
+            "name": "deccen",
+            "description": "Multiplex center's declination",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "position_angle": {
+            "name": "position_angle",
+            "description": "Multiplex position angle",
+            "unit": "",
+            "dtype": "Float64",
+            "value": null
+          },
+          "healpix": {
+            "name": "healpix",
+            "description": "healpix",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "healpixgrp": {
+            "name": "healpixgrp",
+            "description": "healpixgrp",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "quality": {
+            "name": "quality",
+            "description": "Quality flag for spectroscopic reduction",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "programname": {
+            "name": "programname",
+            "description": "Spectroscopic program Name",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "survey": {
+            "name": "survey",
+            "description": "Spectroscopic survey or sub-survey",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "cas_url": {
+            "name": "cas_url",
+            "description": "CAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sas_url": {
+            "name": "sas_url",
+            "description": "SAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "flag_bad_trace_tab": {
+            "name": "flag_bad_trace_tab",
+            "description": "BOSS field with a spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks (bad trace table, which merged 2 different targets in red+blue); false for other DR20 and IPL-5 BOSS fields, null otherwise",
+            "unit": "",
+            "dtype": "Boolean",
+            "value": null
+          }
+        },
+        "metadata": {
+          "column_info": {
+            "key": "column_info",
+            "description": "JSON text with the description and unit of every column",
+            "value": null
+          }
+        }
+      }
+    },
+    "IPL5": {
+      "template": "$ALLSPEC/[VERS]/multiplex-[RELEASE]-[VERS].parquet",
+      "example": "1.1.0/multiplex-ipl5-1.1.0.parquet",
+      "location": "{vers}/multiplex-{release}-{vers}.parquet",
+      "environment": "ALLSPEC",
+      "survey": "SDSS",
+      "access": {
+        "in_sdss_access": true,
+        "path_name": "multiplex",
+        "path_template": "$ALLSPEC/{vers}/multiplex-{release}-{vers}.{ftype}",
+        "path_kwargs": [
+          "release",
+          "vers",
+          "ftype"
+        ],
+        "access_string": "multiplex = $ALLSPEC/{vers}/multiplex-{release}-{vers}.parquet"
+      },
+      "hdus": null,
+      "par": null,
+      "hdfs": null,
+      "dataframe": {
+        "columns": {
+          "multiplex_id": {
+            "name": "multiplex_id",
+            "description": "Unique multiplex ID",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "design_id": {
+            "name": "design_id",
+            "description": "design_id",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "sdss_phase": {
+            "name": "sdss_phase",
+            "description": "SDSS Phase from 1 to 5",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "observatory": {
+            "name": "observatory",
+            "description": "observatory",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "telescope": {
+            "name": "telescope",
+            "description": "telescope",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "instrument": {
+            "name": "instrument",
+            "description": "instrument",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "plate": {
+            "name": "plate",
+            "description": "SDSS/BOSS/eBOSS/BHM plate (before FPS era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "fps_field": {
+            "name": "fps_field",
+            "description": "Plate or FPS Field (merges pre/post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "plate_or_fps_field": {
+            "name": "plate_or_fps_field",
+            "description": "Plate or FPS Field (merges pre/post Plate era)",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "mjd": {
+            "name": "mjd",
+            "description": "MJD",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "run2d": {
+            "name": "run2d",
+            "description": "idlspec2d version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "coadd": {
+            "name": "coadd",
+            "description": "either epoch, daily",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "apred_vers": {
+            "name": "apred_vers",
+            "description": "APOGEE DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "drpver": {
+            "name": "drpver",
+            "description": "MaNGA (for e.g.) DRP Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "version": {
+            "name": "version",
+            "description": "All Pipeline Version",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "racen": {
+            "name": "racen",
+            "description": "Multiplex center's right ascension",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "deccen": {
+            "name": "deccen",
+            "description": "Multiplex center's declination",
+            "unit": "deg",
+            "dtype": "Float64",
+            "value": null
+          },
+          "position_angle": {
+            "name": "position_angle",
+            "description": "Multiplex position angle",
+            "unit": "",
+            "dtype": "Float64",
+            "value": null
+          },
+          "healpix": {
+            "name": "healpix",
+            "description": "healpix",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "healpixgrp": {
+            "name": "healpixgrp",
+            "description": "healpixgrp",
+            "unit": "",
+            "dtype": "Int64",
+            "value": null
+          },
+          "quality": {
+            "name": "quality",
+            "description": "Quality flag for spectroscopic reduction",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "programname": {
+            "name": "programname",
+            "description": "Spectroscopic program Name",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "survey": {
+            "name": "survey",
+            "description": "Spectroscopic survey or sub-survey",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "cas_url": {
+            "name": "cas_url",
+            "description": "CAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "sas_url": {
+            "name": "sas_url",
+            "description": "SAS URL",
+            "unit": "",
+            "dtype": "String",
+            "value": null
+          },
+          "flag_bad_trace_tab": {
+            "name": "flag_bad_trace_tab",
+            "description": "BOSS field with a spectrum flagged in BadTraceTAB of the v6_2_1 spAll masks (bad trace table, which merged 2 different targets in red+blue); false for other DR20 and IPL-5 BOSS fields, null otherwise",
+            "unit": "",
+            "dtype": "Boolean",
+            "value": null
+          }
+        },
+        "metadata": {
+          "column_info": {
+            "key": "column_info",
+            "description": "JSON text with the description and unit of every column",
+            "value": null
+          }
+        }
+      }
     }
   },
-  "notes": "None",
+  "notes": "Version 1.1.0 (DR21 and IPL-5) differs from version 1.0.2 (DR20) as follows:\n\n- The column flag_bad_trace_tab was added.\n- The parts of multiplex_id are separated by \"--\" instead of a single character, so a\n  multiplex_id of 1.0.2 does not match the multiplex_id of the same field in 1.1.0.\n- The links are null for BOSS fields whose reduction has no spField file on the SAS.\n\nDR21 has no new BOSS reduction. Its BOSS fields are those of DR20 (v6_2_1).",
   "regrets": "I  have no regrets!"
 }
